@@ -43,8 +43,8 @@ const RINGS = [
 export default function Timeline() {
   return (
     <div className="relative">
-      <div className="absolute top-2 bottom-2 left-[15px] w-px bg-gradient-to-b from-transparent via-edge to-transparent md:left-1/2" />
-      <ol className="space-y-8 md:space-y-10">
+      <div className="timeline-trunk absolute top-2 bottom-2 left-[15px] w-px md:left-1/2" />
+      <ol className="space-y-10 md:space-y-12">
         {RINGS.map((r, i) => (
           <li key={r.year} className={cn("relative pl-12 md:w-1/2 md:pl-0", i % 2 === 0 ? "md:pr-12 md:text-right" : "md:ml-auto md:pl-12")}>
             <span
@@ -55,14 +55,9 @@ export default function Timeline() {
               )}
             />
             <Reveal>
-              <div
-                className={cn(
-                  "rounded-2xl border p-5 transition hover:-translate-y-0.5",
-                  r.hot ? "border-accent/60 bg-accent/10" : "border-edge bg-card/70",
-                )}
-              >
+              <div className={cn("timeline-entry group", r.hot && "is-hot")}>
                 <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">{r.year}</p>
-                <h3 className="font-display mt-1 text-2xl font-bold">{r.title}</h3>
+                <h3 className="font-display mt-1 text-2xl font-medium">{r.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-mute">{r.text}</p>
               </div>
             </Reveal>

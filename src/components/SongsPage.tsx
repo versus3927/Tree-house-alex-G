@@ -26,41 +26,36 @@ export default function SongsPage({ currentSongId, playing, onBack, onSelectSong
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-5 pt-28 pb-24">
-        <header className="mb-16 text-center">
+      <main className="songs-room mx-auto max-w-7xl px-5 pt-28 pb-24">
+        <header className="songs-intro mb-16 text-left">
           <p className="font-mono text-[11px] tracking-[0.18em] text-accent uppercase">the listening shelf</p>
-          <h1 className="font-display mt-4 text-5xl font-medium tracking-tight text-ink sm:text-6xl">
+          <h1 className="font-display mt-4 max-w-4xl text-5xl font-medium tracking-tight text-ink sm:text-7xl">
             More songs for <span className="text-accent italic">the walk home.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-mute">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-mute">
             A short selection of Alex G songs. Choose one to play.
           </p>
         </header>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="songs-list">
           {SONGS.map((song, i) => {
             const isPlaying = playing && currentSongId === song.id;
             return (
               <Reveal key={song.id} delay={(i % 8) * 50}>
                 <button
                   onClick={() => onSelectSong(song.id)}
-                  className={cn(
-                    "card3d group flex w-full cursor-pointer items-center gap-4 rounded-2xl border p-4 text-left transition hover:-translate-y-1 hover:shadow-xl",
-                    isPlaying
-                      ? "border-accent/40 bg-accent/5 shadow-lg shadow-accent/10"
-                      : "border-edge/70 bg-card/80 shadow-lg shadow-black/25 hover:border-accent/35",
-                  )}
+                  className={cn("song-row group flex w-full cursor-pointer items-center gap-4 border-b border-edge/70 px-2 py-4 text-left transition",isPlaying && "is-playing")}
                 >
                   <span
                     className={cn(
-                      "flex size-12 shrink-0 items-center justify-center rounded-xl transition-all",
-                      isPlaying ? "bg-accent text-accent-ink" : "bg-paper text-mute group-hover:bg-accent/15 group-hover:text-accent",
+                      "song-play flex size-10 shrink-0 items-center justify-center rounded-full transition-all",
+                      isPlaying ? "bg-accent text-accent-ink" : "bg-card text-mute group-hover:bg-accent/15 group-hover:text-accent",
                     )}
                   >
                     {isPlaying ? <PauseIcon width={18} height={18} /> : <PlayIcon width={18} height={18} className="ml-0.5" />}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className={cn("font-display truncate text-lg font-bold leading-tight", isPlaying ? "text-accent" : "text-ink")}>
+                    <p className={cn("font-display truncate text-xl font-medium leading-tight", isPlaying ? "text-accent" : "text-ink")}>
                       {song.title}
                     </p>
                     <p className="truncate font-mono text-[10px] tracking-widest text-mute uppercase">
@@ -81,7 +76,7 @@ export default function SongsPage({ currentSongId, playing, onBack, onSelectSong
         </div>
 
         <div className="mt-20 flex justify-center">
-          <button onClick={onBack} className="group flex cursor-pointer items-center gap-3 rounded-full border border-edge bg-card px-8 py-4 text-sm font-medium text-mute transition hover:border-accent/40 hover:text-ink active:scale-95">
+          <button onClick={onBack} className="group flex cursor-pointer items-center gap-3 rounded-full border border-edge bg-card/40 px-8 py-4 text-sm font-medium text-mute transition hover:border-accent/40 hover:text-ink active:scale-95">
             <ArrowLeftIcon width={18} height={18} className="transition group-hover:-translate-x-1" />
             Back to Treehouse
           </button>
