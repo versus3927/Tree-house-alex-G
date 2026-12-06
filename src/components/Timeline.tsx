@@ -5,38 +5,38 @@ const RINGS = [
   {
     year: "early 2010s",
     title: "Bedroom recordings",
-    text: "Alex Giannascoli from the Philadelphia area uploads home-recorded songs to the internet as (Sandy) Alex G. The intimate, whispering sound was born here.",
+    text: "Home-recorded songs appear online under the name (Sandy) Alex G.",
   },
   {
     year: "2014",
     title: "DSU",
-    text: "A lo-fi record that brought his name to a much wider audience.",
+    text: "An early studio album, released on Orchid Tapes.",
   },
   {
     year: "2015",
     title: "Beach Music",
-    text: "The songs get wider: more color, more strange turns — and the same close-up voice.",
+    text: "A fuller studio sound, released through Domino Recording Company.",
   },
   {
     year: "2017",
     title: "Rocket",
-    text: "First album on Domino — folk, noise, and pop in the same room.",
+    text: "Released on Domino; acoustic songs share space with louder, stranger arrangements.",
   },
   {
     year: "2019",
     title: "House of Sugar",
-    text: "Released September 13 on Domino: 13 tracks, with a title nodding to both a fairytale gingerbread house and the SugarHouse Casino in Philly.",
+    text: "The seventh studio album, released by Domino Recording Company.",
   },
   {
     year: "2020",
-    title: '"Treehouse" blows up',
-    text: 'The early song unexpectedly goes viral on TikTok. Covers, edits, and thousands of "where can I find the original?" questions follow.',
+    title: '“Treehouse” finds new listeners',
+    text: "A new wave of listeners discovers the song online, and fan versions keep appearing.",
     hot: true,
   },
   {
     year: "2022",
     title: "God Save the Animals",
-    text: "Another album on Domino — the tree continues to grow new branches.",
+    text: "The eighth studio album, released by Domino Recording Company.",
   },
 ];
 
