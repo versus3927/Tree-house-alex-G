@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useAudio } from "./audio/useAudio";
 import Guestbook from "./components/Guestbook";
 import HiddenPlayer, { type HiddenPlayerHandle } from "./components/HiddenPlayer";
 import Reveal from "./components/Reveal";
 import SongsPage from "./components/SongsPage";
 import Timeline from "./components/Timeline";
-import TreehouseScene from "./components/TreehouseScene";
 import { ArrowUpRight, LeafIcon, PauseIcon, PlayIcon } from "./components/icons";
 import { DISCOGRAPHY, GALLERY, QUOTES, SONGS, YT_WATCH } from "./theme";
+
+const TreehouseScene3D = lazy(() => import("./components/TreehouseScene3D"));
 
 const SEARCH = "alex g treehouse";
 const LISTEN = [
@@ -136,10 +137,9 @@ export default function App() {
             <div className="hero-art perspective-[1200px]">
               <div className="scene-frame card3d relative overflow-hidden rounded-[2rem] border border-edge/60">
                 <div className="aspect-[4/3.4] sm:aspect-[4/3]">
-                  <TreehouseScene lamp={lamp} onLamp={toggleLamp} onBell={audio.chime} onRung={audio.pluck} />
-                </div>
-                <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center px-3">
-                  <p className="font-hand rounded-full bg-black/55 px-4 py-1 text-center text-lg leading-tight text-white backdrop-blur-sm sm:text-xl">move to explore · window for light · ring bell · play ladder</p>
+                  <Suspense fallback={<div className="scene-boot"><span /><span /><span /></div>}>
+                    <TreehouseScene3D lamp={lamp} onLamp={toggleLamp} onBell={audio.chime} onRung={audio.pluck} />
+                  </Suspense>
                 </div>
               </div>
               <p className="mt-3 text-center font-mono text-[11px] tracking-[0.16em] text-mute/70">an imagined place for the song</p>
