@@ -1,20 +1,19 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useAudio } from "./audio/useAudio";
 import Guestbook from "./components/Guestbook";
 import HiddenPlayer, { type HiddenPlayerHandle } from "./components/HiddenPlayer";
 import Reveal from "./components/Reveal";
 import SongsPage from "./components/SongsPage";
 import Timeline from "./components/Timeline";
+import TreehouseScene from "./components/TreehouseScene";
 import { ArrowUpRight, LeafIcon, PauseIcon, PlayIcon } from "./components/icons";
 import { DISCOGRAPHY, GALLERY, QUOTES, SONGS, YT_WATCH } from "./theme";
-
-const TreehouseScene3D = lazy(() => import("./components/TreehouseScene3D"));
 
 const SEARCH = "alex g treehouse";
 const LISTEN = [
   { name: "YouTube", note: "Official Topic Channel upload", href: YT_WATCH },
   { name: "Spotify", note: "Search for song and albums", href: `https://open.spotify.com/search/${encodeURIComponent(SEARCH)}` },
-  { name: "Bandcamp", note: "Browse artist and fan releases", href: `https://bandcamp.com/search?q=${encodeURIComponent(SEARCH)}` },
+  { name: "Bandcamp", note: "Where the early lo-fi magic lives", href: `https://bandcamp.com/search?q=${encodeURIComponent(SEARCH)}` },
   { name: "Apple Music", note: "Stream or buy the albums", href: `https://music.apple.com/us/search?term=${encodeURIComponent(SEARCH)}` },
 ];
 
@@ -23,11 +22,11 @@ type View = "home" | "songs";
 function SectionHead({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) {
   return (
     <Reveal className="mb-12 max-w-2xl">
-      <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] text-accent uppercase">
-        <LeafIcon width={13} height={13} />
+      <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.25em] text-accent uppercase">
+        <LeafIcon width={14} height={14} />
         {kicker}
       </p>
-      <h2 className="font-display mt-3 text-4xl leading-[1.05] font-medium tracking-tight sm:text-5xl">{title}</h2>
+      <h2 className="font-display mt-3 text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">{title}</h2>
       {children && <p className="mt-4 text-lg leading-relaxed text-mute">{children}</p>}
     </Reveal>
   );
@@ -79,7 +78,7 @@ export default function App() {
       <div className="dust-layer hidden lg:block" aria-hidden="true" />
 
       {/* ===== HEADER ===== */}
-      <header className="site-nav fixed inset-x-0 top-0 z-50 border-b border-edge/40 bg-paper/70 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-edge/40 bg-paper/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-5">
           <a href="#top" className="flex items-center gap-2.5">
             <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden className="text-accent">
@@ -91,11 +90,15 @@ export default function App() {
             <span className="hidden font-mono text-[11px] tracking-widest text-mute uppercase sm:inline">alex g</span>
           </a>
           <nav className="hidden items-center gap-6 text-sm text-mute lg:flex">
-            <a className="transition hover:text-ink" href="#song">The song</a>
-            <a className="transition hover:text-ink" href="#gallery">Field notes</a>
+            <a className="transition hover:text-ink" href="#song">About</a>
+            <a className="transition hover:text-ink" href="#gallery">Gallery</a>
+            <a className="transition hover:text-ink" href="#atmosphere">Atmosphere</a>
             <button onClick={() => setView("songs")} className="cursor-pointer transition hover:text-ink">Songs</button>
-            <a className="transition hover:text-ink" href="#disco">Records</a>
-            <a className="transition hover:text-ink" href="#guestbook">Guestbook</a>
+            <a className="transition hover:text-ink" href="#lyrics">Lyrics</a>
+            <a className="transition hover:text-ink" href="#disco">Discography</a>
+            <a className="transition hover:text-ink" href="#listen">Listen</a>
+            <a className="transition hover:text-ink" href="#rings">Timeline</a>
+            <a className="transition hover:text-ink" href="#guestbook">Wall</a>
           </nav>
           <button onClick={toggleTreehouse} className="flex cursor-pointer items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-bold text-accent-ink shadow-lg shadow-accent/20 transition hover:brightness-110 active:scale-95">
             {isTreehousePlaying ? <PauseIcon width={14} height={14} /> : <PlayIcon width={14} height={14} />}
@@ -106,16 +109,17 @@ export default function App() {
 
       <main>
         {/* ===== HERO ===== */}
-        <section id="top" className="hero-section relative overflow-hidden">
-          <div className="hero-night-sky pointer-events-none absolute inset-0" />
-          <div className="relative mx-auto grid min-h-[min(900px,100svh)] max-w-[1500px] items-center gap-10 px-5 pt-24 pb-16 lg:grid-cols-[0.72fr_1.28fr] lg:gap-4 lg:px-10 lg:pt-28 lg:pb-12">
-            <div className="hero-copy">
-              <p className="font-mono text-[11px] tracking-[0.18em] text-accent uppercase">A small fan-made listening room</p>
-              <h1 className="font-display mt-5 text-[clamp(4.2rem,12vw,8.5rem)] leading-[0.82] font-medium tracking-tight">
+        <section id="top" className="relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black via-black/50 to-black opacity-90" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(8,20,10,0.6),transparent)]" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pt-28 pb-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:pt-32 lg:pb-24">
+            <div>
+              <p className="font-mono text-[11px] tracking-[0.25em] text-mute uppercase">(Sandy) Alex G &middot; unofficial tribute</p>
+              <h1 className="font-display mt-4 text-[clamp(4.2rem,12vw,8.5rem)] leading-[0.82] font-bold tracking-tight">
                 Tree<span className="text-accent italic">house</span>
               </h1>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-mute">
-                A small cabin above the noise. Come in, listen slowly, and stay until the fireflies rise.
+                A tiny room in the branches for a tiny lo-fi song that became huge. Climb the ladder, light the window, and stay a while.
               </p>
               <button onClick={toggleTreehouse} className="card3d group mt-8 flex w-full max-w-xs cursor-pointer items-center gap-4 rounded-2xl border border-accent/30 bg-accent/10 px-6 py-5 shadow-xl shadow-accent/10 backdrop-blur-md transition hover:border-accent/60 hover:shadow-accent/20 active:scale-[0.98]">
                 <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lg shadow-accent/40 transition group-hover:scale-105">
@@ -133,70 +137,72 @@ export default function App() {
                 </div>
               )}
             </div>
-            <div className="hero-art perspective-[1200px]">
-              <div className="scene-frame card3d relative overflow-hidden rounded-[2rem] border border-edge/60">
+            <div className="perspective-[1200px]">
+              <div className="card3d relative overflow-hidden rounded-[2rem] border border-edge/60 shadow-2xl shadow-black/80">
                 <div className="aspect-[4/3.4] sm:aspect-[4/3]">
-                  <Suspense fallback={<div className="scene-boot"><span /><span /><span /></div>}>
-                    <TreehouseScene3D lamp={lamp} onLamp={toggleLamp} onBell={audio.chime} onRung={audio.pluck} />
-                  </Suspense>
+                  <TreehouseScene lamp={lamp} onLamp={toggleLamp} onBell={audio.chime} onRung={audio.pluck} />
+                </div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
+                  <p className="font-hand rounded-full bg-black/70 px-4 py-1 text-center text-lg leading-tight text-white backdrop-blur-sm sm:text-xl">click the window, ring the bell, play the ladder</p>
                 </div>
               </div>
-              <div className="hero-caption mt-3 flex items-center justify-between px-1 font-mono text-[10px] tracking-[0.16em] text-mute/70 uppercase"><span>somewhere in the pines</span><span>drag to look around ↗</span></div>
+              <p className="mt-3 text-center font-mono text-[11px] tracking-[0.2em] text-mute/50 uppercase">fig. 1 &mdash; a treehouse, not to scale</p>
             </div>
           </div>
-          <a href="#song" className="hero-scroll absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-3 font-mono text-[9px] tracking-[0.2em] text-mute/65 uppercase lg:flex"><span className="scroll-line" />follow the lanterns</a>
         </section>
 
         {/* ===== ABOUT ===== */}
-        <section id="song" className="story-section song-story relative mx-auto scroll-mt-16 px-5 py-28 lg:py-40">
-          <div className="story-orb story-orb-one" />
-          <div className="mx-auto grid max-w-7xl items-start gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
-          <SectionHead kicker="01 / the song" title={<>A song that feels <span className="text-accent italic">found.</span></>}>
-            “Treehouse” first circulated online years before it found a much wider audience. This page is a fan-made scrapbook for that strange little journey.
+        <section id="song" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-24">
+          <SectionHead kicker="the song" title={<>Small song, <span className="text-accent italic">big</span> treehouse.</>}>
+            "Treehouse" is one of those tracks you find by accident and keep forever.
           </SectionHead>
-          <div className="story-notes">
+          <div className="grid gap-6 md:grid-cols-3">
             {[
-              { n: "01", t: "A home recording", p: "The rough edges are part of the song: close vocals, a little room around the guitar, and no attempt to polish the feeling away." },
-              { n: "02", t: "Passed around", p: "It travelled from fan uploads and old playlists into a much larger audience. People kept bringing their own versions to it." },
-              { n: "03", t: "Still intimate", p: "Even after all that, it sounds like it belongs to one person listening with the lights low." },
+              { n: "01", t: "Origins", p: "An early home-recorded song by (Sandy) Alex G from the self-made era, long before the Domino records hit. Probably written around 2011, in a bedroom in Havertown, PA." },
+              { n: "02", t: "Discovery", p: "Circulated for years as a fan-curated rarity on the compilation HIGH. Eventually blew up on TikTok in 2020. The covers never stopped." },
+              { n: "03", t: "The Vibe", p: "It sounds like whispering from the other side of a dark room. Tiny, shy, and somehow monumental. That's the mood of everything here." },
             ].map((c, i) => (
-              <Reveal key={c.n} delay={i * 130}>
-                <article className="story-note">
-                  <span className="story-note-index">{c.n}</span>
-                  <div><h3 className="font-display text-2xl font-medium">{c.t}</h3><p className="mt-2 max-w-xl leading-relaxed text-mute">{c.p}</p></div>
+              <Reveal key={c.n} delay={i * 120}>
+                <article className="card3d h-full rounded-3xl border border-edge bg-card/80 p-7 shadow-xl shadow-black/40 backdrop-blur transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-accent/10">
+                  <span className="font-display text-5xl font-bold text-accent/60 italic">{c.n}</span>
+                  <h3 className="font-display mt-4 text-2xl font-bold">{c.t}</h3>
+                  <p className="mt-3 leading-relaxed text-mute">{c.p}</p>
                 </article>
               </Reveal>
             ))}
           </div>
-          </div>
-          <Reveal className="song-ribbon mx-auto mt-20 grid max-w-7xl gap-6 border-y border-edge/70 py-7 sm:grid-cols-4">
+          <Reveal className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-edge bg-edge/40 shadow-xl shadow-black/40 sm:grid-cols-4">
             {[
-              { big: "2:38", small: "a little under three minutes" },
-              { big: "Bedroom", small: "where the song begins" },
-              { big: "Two", small: "room for one more" },
-              { big: "Late", small: "best heard after dark" },
+              { big: "2:38", small: "length on the fan comp HIGH" },
+              { big: "2020", small: "went viral on TikTok" },
+              { big: "1 ladder", small: "0 adults, 2 members" },
+              { big: "~2011", small: "probably recorded" },
             ].map((f) => (
-              <div key={f.big} className="px-2">
-                <p className="font-display text-3xl font-medium text-accent/90">{f.big}</p>
-                <p className="mt-2 max-w-[180px] font-mono text-[10px] tracking-[0.13em] text-mute uppercase">{f.small}</p>
+              <div key={f.big} className="bg-card p-6">
+                <p className="font-display text-4xl font-bold">{f.big}</p>
+                <p className="mt-1 font-mono text-[11px] tracking-[0.15em] text-mute uppercase">{f.small}</p>
               </div>
             ))}
           </Reveal>
         </section>
 
         {/* ===== GALLERY — 3 columns masonry ===== */}
-        <section id="gallery" className="gallery-story relative scroll-mt-16 overflow-hidden py-28 lg:py-40">
+        <section id="gallery" className="scroll-mt-16 py-24">
           <div className="mx-auto max-w-7xl px-5">
-            <SectionHead kicker="02 / field notes" title={<>A few things it <span className="text-accent italic">brings to mind.</span></>}>
-              Night walks, old rooms, borrowed guitars. Not a history of the song — just a mood board made by a fan.
+            <SectionHead kicker="gallery" title={<>The world around the <span className="text-accent italic">song.</span></>}>
+              Lo-fi shows, dark forests, bedroom studios, and cassette hiss. The aesthetic Treehouse lives in.
             </SectionHead>
-            <div className="field-journal">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {GALLERY.map((img, i) => (
-                <Reveal key={i} delay={i * 90} className={`journal-frame journal-frame-${i + 1}`}>
-                  <figure className="journal-photo group">
-                    <img src={img.src} alt={img.alt} loading="lazy" />
-                    <figcaption><span className="font-hand text-2xl">{img.caption}</span><span className="journal-number">0{i + 1} / 06</span></figcaption>
-                  </figure>
+                <Reveal key={i} delay={i * 60}>
+                  <div className="card3d group overflow-hidden rounded-2xl border border-edge/20 bg-card shadow-xl shadow-black/60 transition hover:border-accent/30 hover:shadow-accent/10">
+                    <div className="overflow-hidden">
+                      <img src={img.src} alt={img.alt} loading="lazy" className="w-full object-cover transition duration-700 group-hover:scale-105" />
+                    </div>
+                    <div className="px-5 py-4">
+                      <p className="font-hand text-xl text-ink">{img.caption}</p>
+                    </div>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -206,18 +212,19 @@ export default function App() {
         {/* ===== ATMOSPHERE — treehouse photo ===== */}
         <section id="atmosphere" className="relative scroll-mt-16 section-glow">
           <div className="relative h-[85vh] min-h-[550px] overflow-hidden lg:h-[90vh]">
-            <img src="/images/sections/atmosphere-treehouse.jpg" alt="Wooden treehouse among trees" className="photo-drift absolute inset-0 size-full object-cover saturate-[0.72] contrast-[1.05]" loading="lazy" />
-            <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/55 to-paper/5" />
-            <div className="absolute inset-0 bg-gradient-to-r from-paper/85 via-paper/30 to-transparent" />
+            <img src="/images/sections/atmosphere-treehouse.jpg" alt="Wooden treehouse among trees" className="absolute inset-0 size-full object-cover grayscale-[0.2] contrast-[1.1] scale-105" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/70 to-transparent opacity-90" />
+            <div className="absolute inset-0 bg-gradient-to-r from-paper/90 via-paper/40 to-transparent" />
             <div className="absolute inset-y-0 left-0 hidden w-px bg-gradient-to-b from-transparent via-accent/20 to-transparent lg:block" />
             <div className="relative flex h-full items-center px-5 pb-16 lg:px-20">
               <Reveal className="max-w-2xl lg:translate-x-10">
-                <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase lg:text-xs">a place to pause</p>
-                <h2 className="font-display mt-4 text-6xl leading-[0.95] font-medium sm:text-7xl lg:text-8xl">
-                  Leave the <br /><span className="text-accent italic">light on.</span>
+                <p className="font-mono text-[11px] tracking-[0.3em] text-accent uppercase lg:text-xs">atmosphere</p>
+                <h2 className="font-display mt-4 text-6xl leading-[0.95] font-bold sm:text-7xl lg:text-8xl">
+                  Except you. <br /><span className="text-accent italic">You</span> can stay.
                 </h2>
                 <p className="mt-6 max-w-lg text-lg leading-relaxed text-mute lg:text-xl lg:leading-loose">
-                  The scene here is imagined: a lamp in the branches, a little noise in the recording, and nowhere you need to be.
+                  Havertown, PA. A quiet bedroom. A vintage laptop microphone capturing a moment that felt like it would never leave that four-walled room.
+                  <span className="mt-4 block border-l border-accent/30 pl-6 italic text-mute/80">"Do Not Enter's written on the doorway..."</span>
                 </p>
               </Reveal>
             </div>
@@ -225,18 +232,18 @@ export default function App() {
         </section>
 
         {/* ===== LYRICS / QUOTES ===== */}
-        <section id="lyrics" className="listening-ritual relative scroll-mt-16 overflow-hidden py-32 lg:py-44">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(92,176,112,0.075),transparent)]" />
+        <section id="lyrics" className="relative scroll-mt-16 overflow-hidden py-24">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(74,222,128,0.06),transparent)]" />
           <div className="relative mx-auto max-w-4xl px-5">
-            <SectionHead kicker="03 / listening notes" title={<>A little <span className="text-accent italic">afterthought.</span></>}>
-              Some songs feel like a room you remember better than the place itself.
+            <SectionHead kicker="fragments" title={<>Words that <span className="text-accent italic">stay.</span></>}>
+              We're not reproducing the full lyrics here. Go listen. But these two lines are the whole song.
             </SectionHead>
             <div className="space-y-10">
               {QUOTES.map((q, i) => (
                 <Reveal key={i} delay={i * 200}>
-                  <blockquote className="listening-note">
-                    <span className="quote-mark">“</span><p className="font-display text-3xl leading-snug font-medium italic sm:text-5xl">{q.text}</p>
-                    <p className="mt-6 text-sm leading-relaxed text-mute">{q.note}</p>
+                  <blockquote className="card3d rounded-3xl border border-edge bg-card/70 p-8 shadow-2xl shadow-black/50 backdrop-blur sm:p-10">
+                    <p className="font-display text-2xl leading-snug font-bold italic sm:text-3xl">"{q.text}"</p>
+                    <p className="mt-5 text-sm leading-relaxed text-mute">{q.note}</p>
                   </blockquote>
                 </Reveal>
               ))}
@@ -244,33 +251,49 @@ export default function App() {
           </div>
         </section>
 
+        {/* ===== PHOTO BREAK — Philly ===== */}
+        <section className="relative h-[55vh] min-h-[380px] overflow-hidden">
+          <img src="https://images.pexels.com/photos/11531602/pexels-photo-11531602.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=2000" alt="Philadelphia skyline at night" className="absolute inset-0 size-full object-cover" loading="lazy" />
+          <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/40 to-paper/20" />
+          <div className="relative flex h-full items-center justify-center px-5">
+            <Reveal><p className="font-hand text-center text-4xl leading-tight text-white sm:text-5xl">Philadelphia at night.<br />Where Alex G built all of this.</p></Reveal>
+          </div>
+        </section>
+
         {/* ===== DISCOGRAPHY ===== */}
-        <section id="disco" className="record-room mx-auto max-w-7xl scroll-mt-16 px-5 py-28 lg:py-40">
-          <SectionHead kicker="04 / record shelf" title={<>Other rooms in the <span className="text-accent italic">catalogue.</span></>}>
-            A short shelf of Alex G records, in release order.
+        <section id="disco" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-24">
+          <SectionHead kicker="discography" title={<>Every room in the <span className="text-accent italic">tree.</span></>}>
+            Eight studio albums and counting. Treehouse was born somewhere around the first few branches.
           </SectionHead>
-          <div className="record-shelf">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {DISCOGRAPHY.map((d, i) => (
-              <Reveal key={d.name} delay={i * 55} className="record-item">
-                <span className="record-spine" /><p className="font-mono text-[10px] tracking-widest text-accent/80">{d.year}</p>
-                <p className="font-display mt-2 text-xl font-medium leading-tight">{d.name}</p>
-                <span className="record-glow" />
+              <Reveal key={d.name} delay={i * 70}>
+                <div className="card3d group flex items-center gap-4 rounded-2xl border border-edge bg-card/70 p-5 shadow-lg shadow-black/30 transition hover:border-accent/40 hover:shadow-accent/10">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 font-mono text-sm font-bold text-accent">{d.year}</span>
+                  <div>
+                    <p className="font-display text-lg font-bold leading-tight">{d.name}</p>
+                    <p className="font-mono text-[10px] tracking-widest text-mute uppercase">studio album</p>
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>
         </section>
 
         {/* ===== LISTEN ===== */}
-        <section id="listen" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-28 lg:py-36">
-          <SectionHead kicker="05 / listen elsewhere" title={<>Take the song <span className="text-accent italic">with you.</span></>}>
-            Find the music through the artist’s official and fan-supported pages.
+        <section id="listen" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-24">
+          <SectionHead kicker="listen" title={<>Go hear the <span className="text-accent italic">real</span> thing.</>}>
+            Support the artist. Buy the records. The treehouse is free, but the music deserves your money.
           </SectionHead>
-          <div className="listen-links">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {LISTEN.map((l, i) => (
               <Reveal key={l.name} delay={i * 100}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer" className="listen-link group">
-                  <div><span className="font-mono text-[10px] tracking-[0.18em] text-accent/80">0{i + 1}</span><p className="font-display mt-2 text-3xl font-medium">{l.name}</p><p className="mt-1 text-sm text-mute">{l.note}</p></div>
-                  <span className="listen-arrow">
+                <a href={l.href} target="_blank" rel="noopener noreferrer" className="card3d group flex h-full flex-col justify-between rounded-3xl border border-edge bg-card/80 p-6 shadow-xl shadow-black/40 backdrop-blur transition hover:-translate-y-1 hover:border-accent/50 hover:shadow-accent/10">
+                  <div>
+                    <p className="font-display text-3xl font-bold">{l.name}</p>
+                    <p className="mt-1 text-sm text-mute">{l.note}</p>
+                  </div>
+                  <span className="mt-4 flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lg shadow-accent/30 transition group-hover:rotate-12 group-hover:scale-110">
                     <ArrowUpRight width={18} height={18} />
                   </span>
                 </a>
@@ -279,32 +302,41 @@ export default function App() {
           </div>
         </section>
 
+        {/* ===== PHOTO BREAK — lone tree ===== */}
+        <section className="relative h-[50vh] min-h-[360px] overflow-hidden">
+          <img src="/images/sections/fog-tree-break.jpg" alt="A single tree in fog at night" className="absolute inset-0 size-full object-cover" loading="lazy" />
+          <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/50 to-transparent" />
+          <div className="relative flex h-full items-end justify-start px-5 pb-14">
+            <Reveal><p className="max-w-lg font-hand text-3xl leading-tight text-white sm:text-4xl">I don't think I'm ever gonna let you leave.</p></Reveal>
+          </div>
+        </section>
+
         {/* ===== TIMELINE ===== */}
         <section id="rings" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-24">
-          <SectionHead kicker="06 / timeline" title={<>A few dates, <span className="text-accent italic">loosely.</span></>}>
-            A fan’s quick orientation to the early recordings and the records that followed.
+          <SectionHead kicker="tree rings" title={<>A short, <span className="text-accent italic">rough</span> timeline.</>}>
+            How a bedroom project grew into a very big tree.
           </SectionHead>
           <Timeline />
         </section>
 
         {/* ===== GUESTBOOK ===== */}
         <section id="guestbook" className="mx-auto max-w-7xl scroll-mt-16 px-5 py-24">
-          <SectionHead kicker="07 / guestbook" title={<>Leave a note <span className="text-accent italic">on the way out.</span></>}>
-            A memory, a recommendation, or just a hello. Keep it kind.
+          <SectionHead kicker="guestbook" title={<>Leave your mark on the <span className="text-accent italic">wall.</span></>}>
+            Every treehouse has initials carved into the wood. Leave a note, a memory, or a hello.
           </SectionHead>
           <Reveal><Guestbook onNail={audio.click} /></Reveal>
         </section>
       </main>
 
       {/* ===== FOOTER ===== */}
-      <footer className="site-footer relative overflow-hidden border-t border-edge/30">
+      <footer className="border-t border-edge/30">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 text-sm text-mute md:flex-row md:items-center">
           <div>
-            <p className="font-hand text-3xl text-ink">Thanks for stopping by.</p>
-            <p className="mt-2 text-mute/80">The lamp will be on next time.</p>
+            <p className="font-hand text-3xl text-ink">thanks for climbing up.</p>
+            <p className="mt-2 text-mute/70">The ladder is always down. Come back whenever.</p>
           </div>
           <p className="max-w-md leading-relaxed md:text-right">
-            An unofficial fan project. Ambient sounds are made in your browser; music streams via YouTube. Not affiliated with Alex G or Domino.
+            Unofficial fan page. All ambient sounds are browser-synthesized; songs stream via YouTube. Not affiliated with Alex G or Domino.
           </p>
         </div>
         <div className="border-t border-edge/20 py-4 text-center">
