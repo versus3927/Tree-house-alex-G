@@ -106,8 +106,8 @@ export default function App() {
       <main>
         {/* ===== HERO ===== */}
         <section id="top" className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#11120f]/70 via-[#11120f]/50 to-[#11120f]" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_68%_40%,rgba(170,117,65,0.12),transparent)]" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#08120d]/65 via-[#08120d]/45 to-[#08120d]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_68%_40%,rgba(72,152,91,0.16),transparent)]" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pt-28 pb-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:pt-32 lg:pb-24">
             <div className="hero-copy">
               <p className="font-mono text-[11px] tracking-[0.18em] text-accent uppercase">A small fan-made listening room</p>
@@ -134,12 +134,12 @@ export default function App() {
               )}
             </div>
             <div className="hero-art perspective-[1200px]">
-              <div className="card3d relative overflow-hidden rounded-[2rem] border border-edge/60 shadow-2xl shadow-black/80">
+              <div className="scene-frame card3d relative overflow-hidden rounded-[2rem] border border-edge/60">
                 <div className="aspect-[4/3.4] sm:aspect-[4/3]">
                   <TreehouseScene lamp={lamp} onLamp={toggleLamp} onBell={audio.chime} onRung={audio.pluck} />
                 </div>
-                <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center px-3">
-                  <p className="font-hand rounded-full bg-black/55 px-4 py-1 text-center text-lg leading-tight text-white backdrop-blur-sm sm:text-xl">the lamp works · so does the ladder</p>
+                <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center px-3">
+                  <p className="font-hand rounded-full bg-black/55 px-4 py-1 text-center text-lg leading-tight text-white backdrop-blur-sm sm:text-xl">move to explore · window for light · ring bell · play ladder</p>
                 </div>
               </div>
               <p className="mt-3 text-center font-mono text-[11px] tracking-[0.16em] text-mute/70">an imagined place for the song</p>
@@ -228,7 +228,7 @@ export default function App() {
 
         {/* ===== LYRICS / QUOTES ===== */}
         <section id="lyrics" className="relative scroll-mt-16 overflow-hidden py-24">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(211,167,111,0.07),transparent)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(92,176,112,0.075),transparent)]" />
           <div className="relative mx-auto max-w-4xl px-5">
             <SectionHead kicker="03 / listening notes" title={<>A little <span className="text-accent italic">afterthought.</span></>}>
               Some songs feel like a room you remember better than the place itself.

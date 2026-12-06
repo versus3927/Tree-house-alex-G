@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { LADDER_NOTES, SCENE } from "../theme";
 
 /* ---------- seeded randomness so the scene is stable between renders ---------- */
@@ -59,7 +59,7 @@ const FLOWERS = (() => {
   }));
 })();
 
-const BULB_COLORS = ["#ffd27a", "#ff8fa3", "#9be7c4", "#9ec5ff"];
+const BULB_COLORS = ["#f4dea0", "#d8efb7", "#a9ddb4", "#e4edc2"];
 const BULBS = (() => {
   const p0 = { x: 205, y: 322 };
   const p1 = { x: 410, y: 382 };
@@ -108,9 +108,15 @@ function Leafy({
   return (
     <g className="sway" style={{ animationDelay: `${-delay}s` }}>
       <circle cx={cx} cy={cy} r={r * 0.85} style={{ ...FADE }} fill={colors[2]} />
-      {blobs.map((b, i) => (
-        <circle key={i} cx={b.x} cy={b.y} r={b.r} fill={colors[b.c]} style={FADE} />
-      ))}
+      {blobs.map((b, i) => {
+        const angle = (i * 43 + seed * 17) % 180 - 90;
+        return (
+          <g key={i} transform={`rotate(${angle} ${b.x} ${b.y})`}>
+            <ellipse cx={b.x} cy={b.y} rx={b.r * 0.92} ry={b.r * 0.55} fill={colors[b.c]} stroke="rgba(180,224,153,.08)" strokeWidth="1" style={FADE} />
+            <path className="leaf-vein" d={`M${b.x - b.r * 0.62} ${b.y} Q${b.x} ${b.y - b.r * 0.06} ${b.x + b.r * 0.68} ${b.y}`} />
+          </g>
+        );
+      })}
     </g>
   );
 }
@@ -133,11 +139,42 @@ interface Props {
 
 export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) {
   const S = SCENE;
+  const sceneRef = useRef<SVGSVGElement | null>(null);
   const [ring, setRing] = useState(0);
   const [active, setActive] = useState<number | null>(null);
 
   const glow = lamp ? S.glow : 0;
   const lightsOn = lamp ? S.lights : 0;
+
+  const moveScene = (event: PointerEvent<SVGSVGElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty("--tilt-x", `${x * 5}deg`);
+    event.currentTarget.style.setProperty("--tilt-y", `${y * -5}deg`);
+    event.currentTarget.style.setProperty("--parallax-back-x", `${-x * 7}px`);
+    event.currentTarget.style.setProperty("--parallax-back-y", `${-y * 5}px`);
+    event.currentTarget.style.setProperty("--parallax-mid-x", `${-x * 14}px`);
+    event.currentTarget.style.setProperty("--parallax-mid-y", `${-y * 10}px`);
+    event.currentTarget.style.setProperty("--parallax-front-x", `${x * 22}px`);
+    event.currentTarget.style.setProperty("--parallax-front-y", `${y * 15}px`);
+    event.currentTarget.classList.add("is-moving");
+  };
+
+  const settleScene = () => {
+    const el = sceneRef.current;
+    if (!el) return;
+    el.style.setProperty("--tilt-x", "0deg");
+    el.style.setProperty("--tilt-y", "0deg");
+    el.style.setProperty("--parallax-back-x", "0px");
+    el.style.setProperty("--parallax-back-y", "0px");
+    el.style.setProperty("--parallax-mid-x", "0px");
+    el.style.setProperty("--parallax-mid-y", "0px");
+    el.style.setProperty("--parallax-front-x", "0px");
+    el.style.setProperty("--parallax-front-y", "0px");
+    el.classList.remove("is-moving");
+  };
 
   const hitRung = (i: number) => {
     onRung(LADDER_NOTES[LADDER_NOTES.length - 1 - i]);
@@ -152,7 +189,10 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
   return (
     <svg
       viewBox="0 0 800 600"
-      className="block h-full w-full select-none"
+      ref={sceneRef}
+      className="scene-tilt block h-full w-full select-none"
+      onPointerMove={moveScene}
+      onPointerLeave={settleScene}
       role="img"
       aria-label="An illustrated treehouse in a big tree, with a rope ladder, a glowing window and a tire swing"
       preserveAspectRatio="xMidYMid slice"
@@ -177,15 +217,28 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
           <stop offset="1" stopColor="#000" stopOpacity="0.32" />
         </linearGradient>
         <radialGradient id="backGlow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#b9c6e8" stopOpacity="0.5" />
-          <stop offset="0.55" stopColor="#8fa0cc" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#8fa0cc" stopOpacity="0" />
+          <stop offset="0" stopColor="#a5d6a5" stopOpacity="0.44" />
+          <stop offset="0.55" stopColor="#74a77b" stopOpacity="0.15" />
+          <stop offset="1" stopColor="#74a77b" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="woodFace" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={S.wood} />
+          <stop offset="0.5" stopColor="#8c6844" />
+          <stop offset="1" stopColor={S.woodDark} />
+        </linearGradient>
+        <radialGradient id="forestHaze">
+          <stop offset="0" stopColor="#9dbb83" stopOpacity=".18" />
+          <stop offset="1" stopColor="#9dbb83" stopOpacity="0" />
+        </radialGradient>
+        <filter id="lampBloom" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="8" />
+        </filter>
       </defs>
 
       {/* sky */}
       <rect width="800" height="600" fill="url(#sky)" />
 
+      <g className="scene-depth-back">
       {/* stars */}
       <g style={{ ...FADE, opacity: S.stars }}>
         {STARS.map((s, i) => (
@@ -248,7 +301,10 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
         ))}
       </g>
 
+      </g>
+
       {/* hills */}
+      <g className="scene-depth-mid">
       <path
         d="M0 430 C100 405 210 425 320 432 S560 400 690 420 S770 425 800 418 L800 600 L0 600Z"
         fill={S.hillFar}
@@ -271,6 +327,10 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
         style={FADE}
       />
       <path d="M0 522 C200 506 600 506 800 522 L800 600 L0 600Z" fill={S.ground} style={FADE} />
+      </g>
+
+      {/* low mist gives the distant tree line a little more depth */}
+      <ellipse className="scene-mist" cx="402" cy="448" rx="380" ry="78" fill="url(#forestHaze)" pointerEvents="none" />
 
       {/* soft backglow so the silhouette reads on black */}
       <ellipse cx="400" cy="290" rx="330" ry="240" fill="url(#backGlow)" opacity="0.5" pointerEvents="none" />
@@ -299,6 +359,7 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
       </g>
 
       {/* ---------- the tree ---------- */}
+      <g className="scene-depth-front">
       {/* branches */}
       <path
         d="M352 438 C300 430 250 400 205 366"
@@ -335,12 +396,14 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
         d="M306 604 C338 586 350 548 352 500 C354 440 350 380 348 316 L452 316 C450 380 446 440 450 500 C454 548 466 586 498 604 Z"
         fill="url(#trunkShade)"
       />
-      <g stroke={S.trunkDark} strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.55" style={FADE}>
+      <g className="wood-grain" stroke={S.trunkDark} strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.55" style={FADE}>
         <path d="M372 540 C376 500 370 470 374 430" />
         <path d="M398 580 C402 520 396 480 400 440" />
         <path d="M426 560 C428 520 424 490 428 450" />
         <path d="M382 400 C384 380 380 364 383 340" />
         <path d="M418 410 C420 388 416 370 420 346" />
+        <path d="M350 570 C358 548 361 521 359 500" strokeWidth="1.5" />
+        <path d="M443 582 C438 556 438 533 441 517" strokeWidth="1.5" />
       </g>
       <ellipse cx="402" cy="476" rx="9" ry="14" fill={S.trunkDark} opacity="0.7" style={FADE} />
 
@@ -428,7 +491,7 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
       </g>
 
       {/* cabin */}
-      <rect x="300" y="198" width="200" height="103" fill={S.wood} style={FADE} />
+      <rect className="scene-shadow" x="300" y="198" width="200" height="103" fill="url(#woodFace)" style={FADE} />
       <g stroke={S.woodDark} strokeWidth="2" opacity="0.5" style={FADE}>
         {Array.from({ length: 9 }, (_, i) => (
           <line key={i} x1={320 + i * 20} y1="206" x2={320 + i * 20} y2="300" />
@@ -459,6 +522,7 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
         onClick={() => onLamp()}
         onKeyDown={onKey(onLamp)}
       >
+        <circle cx="350" cy="253" r="37" fill="#ffd77b" opacity={lamp ? 0.22 : 0} filter="url(#lampBloom)" style={{ transition: "opacity .7s ease" }} />
         <rect x="316" y="222" width="68" height="62" fill="transparent" />
         <rect
           x="322"
@@ -612,6 +676,7 @@ export default function TreehouseScene({ lamp, onLamp, onBell, onRung }: Props) 
       <Leafy cx={30} cy={596} r={74} seed={25} colors={[S.leafDark, S.leaves[2], S.leafDark]} delay={1.7} />
       <Leafy cx={776} cy={600} r={86} seed={26} colors={[S.leafDark, S.leaves[2], S.leafDark]} delay={2.8} />
       <Leafy cx={118} cy={612} r={56} seed={27} colors={[S.leafDark, S.leaves[2], S.leafDark]} delay={0.9} />
+      </g>
     </svg>
   );
 }

@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 /* ---------- registered properties: smooth palette transitions ---------- */
-@property --paper      { syntax: "<color>"; inherits: true; initial-value: #11120f; }
-@property --ink        { syntax: "<color>"; inherits: true; initial-value: #efe8d8; }
-@property --mute       { syntax: "<color>"; inherits: true; initial-value: #b2a68e; }
-@property --card       { syntax: "<color>"; inherits: true; initial-value: #1a1b16; }
-@property --edge       { syntax: "<color>"; inherits: true; initial-value: #39392f; }
-@property --accent     { syntax: "<color>"; inherits: true; initial-value: #d3a76f; }
-@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #21180f; }
+@property --paper      { syntax: "<color>"; inherits: true; initial-value: #08120d; }
+@property --ink        { syntax: "<color>"; inherits: true; initial-value: #e8f0e9; }
+@property --mute       { syntax: "<color>"; inherits: true; initial-value: #a4b8a8; }
+@property --card       { syntax: "<color>"; inherits: true; initial-value: #101d15; }
+@property --edge       { syntax: "<color>"; inherits: true; initial-value: #294031; }
+@property --accent     { syntax: "<color>"; inherits: true; initial-value: #79cf91; }
+@property --accent-ink { syntax: "<color>"; inherits: true; initial-value: #07140b; }
 
 @theme inline {
   --color-paper: var(--paper);
@@ -29,20 +29,20 @@
     --edge 0.9s ease, --accent 0.9s ease, --accent-ink 0.9s ease;
 }
 
-/* warm, low-light palette */
+/* deep forest greens with a soft leaf highlight */
 .theme-pine {
-  --paper: #11120f;
-  --ink: #efe8d8;
-  --mute: #b2a68e;
-  --card: #1a1b16;
-  --edge: #39392f;
-  --accent: #d3a76f;
-  --accent-ink: #21180f;
+  --paper: #08120d;
+  --ink: #e8f0e9;
+  --mute: #a4b8a8;
+  --card: #101d15;
+  --edge: #294031;
+  --accent: #79cf91;
+  --accent-ink: #07140b;
 }
 
 html {
   scroll-behavior: smooth;
-  background: #11120f;
+  background: #08120d;
 }
 body {
   margin: 0;
@@ -80,9 +80,7 @@ body {
 .card3d {
   transition: transform 0.35s cubic-bezier(0.22, 0.68, 0, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
-.card3d:hover {
-  transform: translateY(-3px);
-}
+.card3d:hover { transform: translateY(-3px) rotateX(1deg); }
 
 .hero-copy { animation: settle-in 1s cubic-bezier(.2,.7,.2,1) both; }
 .hero-art { animation: settle-in 1.2s .12s cubic-bezier(.2,.7,.2,1) both; }
@@ -92,7 +90,41 @@ body {
 }
 .photo-drift { animation: photo-drift 24s ease-in-out infinite alternate; }
 @keyframes photo-drift { from { transform: scale(1.02) translateY(0); } to { transform: scale(1.08) translateY(-1.2%); } }
-.warm-rule { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent), transparent); }
+.scene-frame {
+  isolation: isolate;
+  perspective: 1300px;
+  background: radial-gradient(ellipse at 50% 42%, #243b2c 0%, #101e16 52%, #08120d 100%);
+  box-shadow: inset 0 1px 0 rgba(230,255,235,.16), 0 32px 80px -30px rgba(0,0,0,.9), 0 0 70px -35px rgba(68,164,101,.35);
+}
+.scene-frame::before, .scene-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+.scene-frame::before { z-index: 1; background: linear-gradient(145deg, rgba(220,255,223,.12), transparent 25%, transparent 76%, rgba(3,12,7,.28)); mix-blend-mode: screen; }
+.scene-frame::after { z-index: 2; box-shadow: inset 0 0 0 1px rgba(214,255,221,.12), inset 0 -28px 60px rgba(0,0,0,.17); }
+.scene-tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --parallax-back-x: 0px;
+  --parallax-back-y: 0px;
+  --parallax-mid-x: 0px;
+  --parallax-mid-y: 0px;
+  --parallax-front-x: 0px;
+  --parallax-front-y: 0px;
+  transform: perspective(1300px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+  filter: drop-shadow(0 22px 24px rgba(0,0,0,.24));
+  will-change: transform;
+}
+.scene-tilt.is-moving { transition-duration: 120ms; }
+.scene-depth-back, .scene-depth-mid, .scene-depth-front { transform-box: view-box; transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
+.scene-depth-back { transform: translate(var(--parallax-back-x), var(--parallax-back-y)); }
+.scene-depth-mid { transform: translate(var(--parallax-mid-x), var(--parallax-mid-y)); }
+.scene-depth-front { transform: translate(var(--parallax-front-x), var(--parallax-front-y)); }
+.scene-tilt.is-moving .scene-depth-back, .scene-tilt.is-moving .scene-depth-mid, .scene-tilt.is-moving .scene-depth-front { transition-duration: 140ms; }
+.leaf-vein { stroke: rgba(223,247,205,.18); stroke-width: 1; fill: none; stroke-linecap: round; }
+.wood-grain { stroke: rgba(24,18,12,.48); fill: none; stroke-linecap: round; }
+.scene-shadow { filter: drop-shadow(0 18px 16px rgba(0,0,0,.34)); }
+.scene-mist { animation: mist-roll 22s ease-in-out infinite alternate; }
+@keyframes mist-roll { from { transform: translateX(-8px); opacity: .14; } to { transform: translateX(14px); opacity: .28; } }
 
 /* ======= scene animations ======= */
 .sway {
@@ -226,8 +258,8 @@ body {
     inset: 0;
     pointer-events: none;
     z-index: 5;
-    background-image: radial-gradient(circle at 50% 50%, rgba(220, 184, 130, 0.07) 1px, transparent 1px);
-    background-size: 132px 132px;
+    background-image: radial-gradient(circle at 50% 50%, rgba(142, 219, 158, 0.075) 1px, transparent 1px);
+    background-size: 116px 116px;
     animation: drift-bg 60s linear infinite;
   }
 
@@ -245,7 +277,7 @@ body {
     content: "";
     position: absolute;
     inset: -100px;
-    background: radial-gradient(circle at 50% 50%, rgba(211, 167, 111, 0.035), transparent 70%);
+    background: radial-gradient(circle at 50% 50%, rgba(97, 180, 122, 0.045), transparent 70%);
     pointer-events: none;
     z-index: -1;
   }
@@ -279,4 +311,6 @@ body {
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .scene-tilt { transform: none !important; }
+  .scene-depth-back, .scene-depth-mid, .scene-depth-front { transform: none !important; }
 }
